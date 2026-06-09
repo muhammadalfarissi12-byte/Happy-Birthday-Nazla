@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nazla</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+background:linear-gradient(180deg,#041225,#123f7a);
+color:white;
+font-family:'Quicksand',sans-serif;
+overflow:hidden;
+min-height:100vh;
+}
+#stars,#meteors{position:fixed;inset:0;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;background:white;border-radius:50%;animation:twinkle 3s infinite}
+@keyframes twinkle{50%{opacity:.2}}
+.meteor{
+position:absolute;width:180px;height:2px;
+background:linear-gradient(90deg,white,transparent);
+transform:rotate(-35deg);
+animation:meteor 2s linear forwards;
+}
+@keyframes meteor{
+from{opacity:1}
+to{transform:translate(-900px,500px) rotate(-35deg);opacity:0}
+}
+.page{
+position:absolute;inset:0;
+display:flex;justify-content:center;align-items:flex-start;
+padding:40px 20px;
+overflow-y:auto;
+-webkit-overflow-scrolling:touch;
+opacity:0;visibility:hidden;
+transform:translateY(30px) scale(.96);
+transition:.8s;
+}
+.page.active{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.card{
+width:100%;max-width:850px;
+margin:40px auto;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+padding:35px;border-radius:28px;
+text-align:center;
+}
+h1,h2{font-family:'Cormorant Garamond',serif;margin-bottom:15px}
+h1{font-size:clamp(2.5rem,7vw,4rem)}
+p{line-height:1.9}
+button{
+margin-top:15px;padding:12px 24px;
+border:none;border-radius:999px;cursor:pointer;
+}
+img{
+width:100%;max-width:400px;border-radius:20px;
+animation:float 4s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-12px)}}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div id="meteors"></div>
+
+<audio id="song" loop>
+<source src="alwaysforever.mp3" type="audio/mpeg">
+</audio>
+
+<div class="page active" id="p1"><div class="card">
+<h1>For Nazla Thahira</h1>
+<p>22 January 2027</p><br><br>
+<p>sorry ya kalau web nya jelek.<br><br>aku masih belajar bikin web,<br><br>hehe :)</p>
+<button onclick="start()">▶ Play</button>
+</div></div>
+
+<div class="page" id="p2"><div class="card">
+<h1>Happy Birthday</h1>
+<p>Hi Nazla Thahira.<br><br>From Your Bestfriend Iz.<br><br>Happy birthday ya Ra. Aku berharap kamu panjang umur, sehat selalu, dan rezeki kamu lancar.</p>
+<button onclick="go('p3')">Lanjut</button>
+</div></div>
+
+<div class="page" id="p3"><div class="card">
+<h2>💙</h2>
+<p>Aku mau kamu bahagia selalu.<br><br>Aku berharap senyum kamu tidak pernah pudar.<br><br>Dan semoga kamu selalu menemukan alasan untuk menjalani hari-hari kamu.</p>
+<button onclick="go('p4')">Lanjut</button>
+</div></div>
+
+<div class="page" id="p4"><div class="card">
+<p>Semoga matahari mengurungkan niatnya untuk memeluk badanmu hari ini.<br><br>Semoga awan menjadi payung alammu.<br><br>Semoga angin memelukmu tiap waktu.<br><br>Semoga hujan tidak menangis di hari pentingmu.<br><br>Semoga badai menahan dirinya untuk menyapamu.<br><br>Semoga hal baik selalu datang ke kamu.</p>
+<br><b>From Your Bestfriend,<br>Faiz</b><br>
+<button onclick="go('p5')">Ada satu hal lagi →</button>
+</div></div>
+
+<div class="page" id="p5"><div class="card">
+<img src="paw_patrol.jpg">
+<p>masih ada kartun kesukaanmu untuk kamu tonton di malam esok.</p>
+<button onclick="go('p6')">Lanjut</button>
+</div></div>
+
+<div class="page" id="p6"><div class="card">
+<img src="strawberry.jpg">
+<p>masih ada buah kesukaanmu yang harus kamu makan esok.</p>
+<button onclick="go('p7')">Lanjut</button>
+</div></div>
+
+<div class="page" id="p7"><div class="card">
+<p>masih ada keluarga kamu<br><br>yang menunggu kamu pulang<br><br>membawa berita bahagia, Naz.</p>
+<button onclick="go('p8')">Lanjut</button>
+</div></div>
+
+<div class="page" id="p8"><div class="card">
+<h2>🌌</h2>
+<p>dan masih banyak alasan lain untuk tetap melangkah esok hari.<br><br>thank you for existing.<br><br>from your bestfriend,<br>faiz.</p>
+</div></div>
+
+<script>
+for(let i=0;i<300;i++){
+ let s=document.createElement('div');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ document.getElementById('stars').appendChild(s);
+}
+
+setInterval(()=>{
+ let m=document.createElement('div');
+ m.className='meteor';
+ m.style.left=(70+Math.random()*30)+'%';
+ m.style.top=(Math.random()*40)+'%';
+ document.getElementById('meteors').appendChild(m);
+ setTimeout(()=>m.remove(),2000);
+},3000);
+
+function start(){
+ document.getElementById('song').play();
+ go('p2');
+}
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ setTimeout(()=>document.getElementById(id).classList.add('active'),150);
+}
+</script>
+
+</body>
+</html>
